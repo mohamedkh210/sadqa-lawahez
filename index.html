@@ -793,6 +793,221 @@
         font-size: 0.94rem;
       }
     }
+  
+    /* === Quran Synced Audio Player (Minshawi) === */
+    .qp-card {
+      position: relative;
+      background: linear-gradient(160deg, var(--hero-top) 0%, var(--hero-mid) 52%, var(--hero-bottom) 100%);
+      border: 1px solid rgba(201, 166, 92, 0.38);
+      border-radius: 22px;
+      padding: 18px 16px 18px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-md);
+      color: #f6efe2;
+      overflow: hidden;
+    }
+    .qp-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .qp-titles {
+      flex: 1;
+      min-width: 0;
+      text-align: right;
+    }
+    .qp-surah {
+      font-size: 16px;
+      font-weight: 800;
+      color: #f7f0e2;
+      line-height: 1.4;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .qp-reciter {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--gold-light);
+      margin-top: 2px;
+    }
+    .qp-badge-circle {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background: radial-gradient(circle at 30% 30%, #f1daa0, #c9a65c 62%, #8e6c2b 100%);
+      border: 1.5px solid rgba(255, 240, 200, 0.65);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #1c1509;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    }
+    .qp-badge-circle span {
+      font-size: 10px;
+      font-weight: 700;
+      line-height: 1.1;
+      opacity: 0.9;
+    }
+    .qp-badge-circle strong {
+      font-size: 16px;
+      font-weight: 900;
+      line-height: 1.2;
+    }
+    .qp-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .qp-mode-toggle {
+      display: inline-flex;
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(201, 166, 92, 0.28);
+      border-radius: 999px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .qp-mode-btn {
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 11px;
+      border: none;
+      border-radius: 999px;
+      background: transparent;
+      color: #d9cfb8;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .qp-mode-btn.active {
+      background: var(--gold);
+      color: #1a1409;
+    }
+    .qp-eye-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid rgba(201, 166, 92, 0.35);
+      background: rgba(0, 0, 0, 0.25);
+      color: var(--gold-light);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .qp-ayah-box {
+      background: rgba(10, 12, 10, 0.42);
+      border: 1px solid rgba(201, 166, 92, 0.36);
+      border-radius: 16px;
+      padding: 18px 16px;
+      min-height: 116px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      margin-bottom: 14px;
+      transition: opacity 0.2s ease;
+    }
+    .qp-ayah-text {
+      font-family: 'Amiri', 'Tajawal', serif;
+      font-size: 21px;
+      line-height: 2.05;
+      color: #fff8ea;
+      direction: rtl;
+    }
+    .qp-ayah-text.is-muted {
+      font-family: 'Tajawal', sans-serif;
+      font-size: 13.5px;
+      color: rgba(242, 232, 210, 0.78);
+      line-height: 1.7;
+    }
+    .qp-ayah-box.hidden-text .qp-ayah-text {
+      filter: blur(6px);
+      user-select: none;
+    }
+    .qp-progress-wrap {
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      overflow: hidden;
+      cursor: pointer;
+      margin-bottom: 6px;
+      direction: ltr;
+    }
+    .qp-progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #b89143, #ecd28e);
+      transition: width 0.12s linear;
+    }
+    .qp-times {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: #d4cab4;
+      font-variant-numeric: tabular-nums;
+      direction: ltr;
+      margin-bottom: 12px;
+    }
+    .qp-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+    }
+    .qp-ctrl-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(201, 166, 92, 0.42);
+      background: rgba(0, 0, 0, 0.3);
+      color: #f6efe2;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+    .qp-ctrl-btn:active {
+      transform: scale(0.94);
+    }
+    .qp-ctrl-btn.qp-play-main {
+      width: 56px;
+      height: 56px;
+      background: linear-gradient(145deg, #e5c983, #b99242);
+      color: #1a1409;
+      border-color: rgba(255, 240, 200, 0.7);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+    }
+    .qp-status {
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--gold-light);
+      margin-top: 10px;
+      min-height: 16px;
+    }
+    .qp-listen-btn {
+      background: linear-gradient(135deg, var(--gold), #a98338);
+      color: #181208 !important;
+      border: none !important;
+      font-weight: 800 !important;
+    }
+    .content-card.is-playing {
+      border-color: var(--gold) !important;
+      box-shadow: 0 0 0 1.5px rgba(201, 166, 92, 0.45), var(--shadow-sm);
+    }
+
   </style>
 </head>
 <body>
@@ -846,6 +1061,52 @@
       <div class="section-meta">
         <span class="section-label">سور وآيات مباركة تُقرأ وتُهدى ثوابها</span>
       </div>
+      
+      <div class="qp-card" id="quran-player" aria-label="مشغّل القرآن الصوتي">
+        <div class="qp-top">
+          <div class="qp-titles">
+            <div class="qp-surah" id="qp-surah-title">سورة الفاتحة</div>
+            <div class="qp-reciter" id="qp-reciter-label">محمد صديق المنشاوي · المجود</div>
+          </div>
+          <div class="qp-badge-circle" aria-live="polite">
+            <span>آية</span>
+            <strong id="qp-ayah-num">١</strong>
+          </div>
+        </div>
+        <div class="qp-toolbar">
+          <div class="qp-mode-toggle" role="group" aria-label="رواية التلاوة">
+            <button type="button" class="qp-mode-btn active" id="qp-mode-mujawwad" data-edition="ar.minshawimujawwad">المجود</button>
+            <button type="button" class="qp-mode-btn" id="qp-mode-murattal" data-edition="ar.minshawi">المرتل</button>
+          </div>
+          <button type="button" class="qp-eye-btn" id="qp-eye-btn" title="إظهار أو إخفاء الآية" aria-label="إظهار أو إخفاء الآية">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+        <div class="qp-ayah-box" id="qp-ayah-box">
+          <p class="qp-ayah-text is-muted" id="qp-ayah-text">اضغط تشغيل للاستماع بتلاوة الشيخ محمد صديق المنشاوي مع عرض الآيات، أو اضغط «استماع» على أي سورة بالأسفل.</p>
+        </div>
+        <div class="qp-progress-wrap" id="qp-progress-wrap" role="progressbar" aria-label="تقدم التلاوة">
+          <div class="qp-progress-fill" id="qp-progress-fill"></div>
+        </div>
+        <div class="qp-times">
+          <span id="qp-time-cur">00:00</span>
+          <span id="qp-time-rem">-00:00</span>
+        </div>
+        <div class="qp-controls">
+          <button type="button" class="qp-ctrl-btn" id="qp-next-btn" title="الآية التالية" aria-label="الآية التالية">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zm10-12h2v12h-2z"/></svg>
+          </button>
+          <button type="button" class="qp-ctrl-btn qp-play-main" id="qp-play-btn" title="تشغيل أو إيقاف" aria-label="تشغيل أو إيقاف">
+            <svg id="qp-play-icon" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          </button>
+          <button type="button" class="qp-ctrl-btn" id="qp-prev-btn" title="الآية السابقة" aria-label="الآية السابقة">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18 6l-8.5 6 8.5 6V6zM6 6h2v12H6z"/></svg>
+          </button>
+        </div>
+        <div class="qp-status" id="qp-status"></div>
+        <audio id="qp-audio" preload="none"></audio>
+      </div>
+
       <div class="cards-stack" id="quran-list"></div>
     </section>
 
@@ -1550,34 +1811,315 @@
       return text;
     }
 
+    
+    // === Synced Quran Audio Player (Mohamed Siddiq Al-Minshawi) ===
+    const QP_MAP = [
+      { key: 'fatiha', title: 'سورة الفاتحة', surah: 1, start: 1, end: 7 },
+      { key: 'kursi', title: 'آية الكرسي', surah: 2, start: 255, end: 255 },
+      { key: 'ikhlas', title: 'سورة الإخلاص', surah: 112, start: 1, end: 4 },
+      { key: 'falaq', title: 'سورة الفلق', surah: 113, start: 1, end: 5 },
+      { key: 'nas', title: 'سورة الناس', surah: 114, start: 1, end: 6 },
+      { key: 'baqarah_end', title: 'أواخر سورة البقرة (الآيتان 285–286)', surah: 2, start: 285, end: 286 },
+      { key: 'kafirun', title: 'سورة الكافرون', surah: 109, start: 1, end: 6 }
+    ];
+
+    const qpState = {
+      edition: 'ar.minshawimujawwad',
+      editionLabel: 'المجود',
+      item: QP_MAP[0],
+      ayahs: [],
+      index: 0,
+      cache: {},
+      loading: false,
+      playing: false
+    };
+
+    function toArabicDigits(num) {
+      return String(num).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+    }
+
+    function fmtTime(sec) {
+      if (!isFinite(sec) || sec < 0) return '00:00';
+      const s = Math.floor(sec);
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+    }
+
+    async function fetchSurahAudioData(surahNum, edition) {
+      const ck = `${surahNum}_${edition}`;
+      if (qpState.cache[ck]) return qpState.cache[ck];
+      const url = `https://api.alquran.cloud/v1/surah/${surahNum}/editions/quran-uthmani,${edition}`;
+      const res = await fetch(url);
+      if (!res.ok) throw new Error('network');
+      const data = await res.json();
+      if (!data || data.code !== 200 || !Array.isArray(data.data) || data.data.length < 2) {
+        throw new Error('format');
+      }
+      const textAyahs = data.data[0].ayahs || [];
+      const audioAyahs = data.data[1].ayahs || [];
+      const merged = textAyahs.map((a, i) => ({
+        numberInSurah: a.numberInSurah,
+        text: a.text,
+        audio: (audioAyahs[i] && audioAyahs[i].audio) ? audioAyahs[i].audio : ''
+      }));
+      qpState.cache[ck] = merged;
+      return merged;
+    }
+
+    function qpSetPlayIcon(isPlaying) {
+      const icon = document.getElementById('qp-play-icon');
+      if (!icon) return;
+      if (isPlaying) {
+        icon.innerHTML = '<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>';
+      } else {
+        icon.innerHTML = '<path d="M8 5v14l11-7z"/>';
+      }
+    }
+
+    function qpHighlightCards() {
+      document.querySelectorAll('#quran-list .content-card').forEach(c => {
+        c.classList.toggle('is-playing', c.dataset.qpKey === qpState.item.key && qpState.playing);
+      });
+    }
+
+    function qpUpdateUI() {
+      const titleEl = document.getElementById('qp-surah-title');
+      const recEl = document.getElementById('qp-reciter-label');
+      const numEl = document.getElementById('qp-ayah-num');
+      const ayahEl = document.getElementById('qp-ayah-text');
+      if (!titleEl || !ayahEl) return;
+
+      titleEl.textContent = qpState.item.title;
+      recEl.textContent = `محمد صديق المنشاوي · ${qpState.editionLabel}`;
+
+      const cur = qpState.ayahs[qpState.index];
+      if (cur) {
+        numEl.textContent = toArabicDigits(cur.numberInSurah);
+        ayahEl.textContent = cur.text;
+        ayahEl.classList.remove('is-muted');
+      } else {
+        numEl.textContent = toArabicDigits(qpState.item.start || 1);
+      }
+      qpSetPlayIcon(qpState.playing);
+      qpHighlightCards();
+    }
+
+    async function qpLoadAndPlay(item, startAtIndex = 0, autoPlay = true) {
+      const audio = document.getElementById('qp-audio');
+      const statusEl = document.getElementById('qp-status');
+      const ayahEl = document.getElementById('qp-ayah-text');
+      if (!audio || !statusEl) return;
+
+      qpState.item = item;
+      qpState.loading = true;
+      statusEl.textContent = 'جاري تحميل التلاوة بصوت المنشاوي...';
+      document.getElementById('qp-surah-title').textContent = item.title;
+
+      try {
+        const all = await fetchSurahAudioData(item.surah, qpState.edition);
+        const start = item.start || 1;
+        const end = item.end || all.length;
+        const filtered = all.filter(a => a.numberInSurah >= start && a.numberInSurah <= end);
+        if (!filtered.length) throw new Error('empty');
+        qpState.ayahs = filtered;
+        qpState.index = Math.min(Math.max(0, startAtIndex), filtered.length - 1);
+        qpState.loading = false;
+        statusEl.textContent = '';
+
+        const cur = qpState.ayahs[qpState.index];
+        audio.src = cur.audio;
+        qpUpdateUI();
+
+        if (autoPlay) {
+          try {
+            await audio.play();
+            qpState.playing = true;
+          } catch (playErr) {
+            qpState.playing = false;
+            statusEl.textContent = 'اضغط زر التشغيل لبدء التلاوة';
+          }
+          qpUpdateUI();
+        }
+      } catch (err) {
+        qpState.loading = false;
+        qpState.playing = false;
+        statusEl.textContent = 'تعذّر تحميل الصوت — تأكّد من اتصال الإنترنت ثم حاول مجددًا';
+        if (ayahEl && !qpState.ayahs.length) {
+          ayahEl.textContent = 'الصوت يحتاج اتصالًا بالإنترنت، والقراءة النصية متاحة بالأسفل في أي وقت.';
+          ayahEl.classList.add('is-muted');
+        }
+        qpUpdateUI();
+      }
+    }
+
+    function qpPlayIndex(idx) {
+      const audio = document.getElementById('qp-audio');
+      if (!audio || !qpState.ayahs.length) return;
+      if (idx < 0 || idx >= qpState.ayahs.length) {
+        qpState.playing = false;
+        audio.pause();
+        qpUpdateUI();
+        return;
+      }
+      qpState.index = idx;
+      const cur = qpState.ayahs[idx];
+      audio.src = cur.audio;
+      qpUpdateUI();
+      audio.play().then(() => {
+        qpState.playing = true;
+        document.getElementById('qp-status').textContent = '';
+        qpUpdateUI();
+      }).catch(() => {
+        qpState.playing = false;
+        document.getElementById('qp-status').textContent = 'اضغط زر التشغيل للاستماع';
+        qpUpdateUI();
+      });
+    }
+
+    function initQuranPlayer() {
+      const audio = document.getElementById('qp-audio');
+      const playBtn = document.getElementById('qp-play-btn');
+      const prevBtn = document.getElementById('qp-prev-btn');
+      const nextBtn = document.getElementById('qp-next-btn');
+      const eyeBtn = document.getElementById('qp-eye-btn');
+      const ayahBox = document.getElementById('qp-ayah-box');
+      const progWrap = document.getElementById('qp-progress-wrap');
+      const progFill = document.getElementById('qp-progress-fill');
+      const curTime = document.getElementById('qp-time-cur');
+      const remTime = document.getElementById('qp-time-rem');
+      const modeMuj = document.getElementById('qp-mode-mujawwad');
+      const modeMur = document.getElementById('qp-mode-murattal');
+      if (!audio || !playBtn) return;
+
+      playBtn.addEventListener('click', () => {
+        if (qpState.loading) return;
+        if (!qpState.ayahs.length || !audio.src) {
+          qpLoadAndPlay(qpState.item, 0, true);
+          return;
+        }
+        if (audio.paused) {
+          audio.play().then(() => {
+            qpState.playing = true;
+            document.getElementById('qp-status').textContent = '';
+            qpUpdateUI();
+          }).catch(() => {
+            document.getElementById('qp-status').textContent = 'تعذّر تشغيل الصوت الآن، حاول مرة أخرى';
+          });
+        } else {
+          audio.pause();
+          qpState.playing = false;
+          qpUpdateUI();
+        }
+      });
+
+      prevBtn.addEventListener('click', () => {
+        if (!qpState.ayahs.length) return;
+        if (qpState.index > 0) qpPlayIndex(qpState.index - 1);
+      });
+
+      nextBtn.addEventListener('click', () => {
+        if (!qpState.ayahs.length) return;
+        if (qpState.index < qpState.ayahs.length - 1) qpPlayIndex(qpState.index + 1);
+      });
+
+      eyeBtn.addEventListener('click', () => {
+        ayahBox.classList.toggle('hidden-text');
+      });
+
+      function switchMode(edition, label, activeBtn, otherBtn) {
+        if (qpState.edition === edition) return;
+        qpState.edition = edition;
+        qpState.editionLabel = label;
+        activeBtn.classList.add('active');
+        otherBtn.classList.remove('active');
+        const keepIdx = qpState.index;
+        const wasPlaying = qpState.playing;
+        qpUpdateUI();
+        if (qpState.ayahs.length) {
+          qpLoadAndPlay(qpState.item, keepIdx, wasPlaying);
+        }
+      }
+
+      modeMuj.addEventListener('click', () => switchMode('ar.minshawimujawwad', 'المجود', modeMuj, modeMur));
+      modeMur.addEventListener('click', () => switchMode('ar.minshawi', 'المرتل', modeMur, modeMuj));
+
+      audio.addEventListener('timeupdate', () => {
+        const dur = audio.duration || 0;
+        const t = audio.currentTime || 0;
+        const pct = dur > 0 ? (t / dur) * 100 : 0;
+        progFill.style.width = `${Math.min(100, Math.max(0, pct))}%`;
+        curTime.textContent = fmtTime(t);
+        remTime.textContent = `-${fmtTime(Math.max(0, dur - t))}`;
+      });
+
+      audio.addEventListener('ended', () => {
+        if (qpState.index < qpState.ayahs.length - 1) {
+          qpPlayIndex(qpState.index + 1);
+        } else {
+          qpState.playing = false;
+          progFill.style.width = '100%';
+          document.getElementById('qp-status').textContent = `تمّت تلاوة ${qpState.item.title} · تقبّل الله`;
+          qpUpdateUI();
+        }
+      });
+
+      audio.addEventListener('error', () => {
+        if (!qpState.playing) return;
+        qpState.playing = false;
+        document.getElementById('qp-status').textContent = 'انقطع الصوت مؤقتًا — اضغط تشغيل للمحاولة مجددًا';
+        qpUpdateUI();
+      });
+
+      progWrap.addEventListener('click', (e) => {
+        const dur = audio.duration;
+        if (!dur || !isFinite(dur)) return;
+        const rect = progWrap.getBoundingClientRect();
+        const pct = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+        audio.currentTime = pct * dur;
+      });
+    }
+
     function renderQuran() {
       const el = document.getElementById('quran-list');
       el.innerHTML = '';
 
-      QURAN.forEach(item => {
+      QURAN.forEach((item, idx) => {
+        const qpItem = QP_MAP[idx];
         const card = document.createElement('article');
         card.className = 'content-card dua-style';
+        if (qpItem) card.dataset.qpKey = qpItem.key;
         card.innerHTML = `
           <span class="card-badge">${item.title}</span>
           <p class="arabic-text">${item.text}</p>
           <p class="source-text">${item.note}</p>
           <div class="card-actions">
-            <button class="mini-btn" type="button">نسخ الآيات</button>
+            <button class="mini-btn qp-listen-btn" type="button">▶ استماع بصوت المنشاوي</button>
+            <button class="mini-btn copy-short-btn" type="button">نسخ الآيات</button>
           </div>
         `;
-        card.querySelector('button').addEventListener('click', () => {
+        card.querySelector('.qp-listen-btn').addEventListener('click', () => {
+          if (!qpItem) return;
+          const playerEl = document.getElementById('quran-player');
+          if (playerEl) playerEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          qpLoadAndPlay(qpItem, 0, true);
+        });
+        card.querySelector('.copy-short-btn').addEventListener('click', () => {
           copyText(`${item.title}\n${item.text}`, `تم نسخ ${item.title}`);
         });
         el.appendChild(card);
       });
 
       LONG_SURAHS.forEach(s => {
+        const qpLong = { key: `surah_${s.number}`, title: s.title, surah: s.number, start: 1, end: 0 };
         const card = document.createElement('article');
         card.className = 'content-card dua-style';
+        card.dataset.qpKey = qpLong.key;
         card.innerHTML = `
           <span class="card-badge">${s.title}</span>
           <p class="source-text">${s.note}</p>
           <div class="card-actions">
+            <button class="mini-btn qp-listen-btn listen-long-btn" type="button">▶ استماع بصوت المنشاوي</button>
             <button class="count-btn toggle-surah-btn" type="button">قراءة ${s.title} كاملة</button>
             <button class="mini-btn copy-surah-btn" type="button" style="display:none;">نسخ السورة</button>
           </div>
@@ -1586,6 +2128,12 @@
           </div>
         `;
 
+        const listenLongBtn = card.querySelector('.listen-long-btn');
+        listenLongBtn.addEventListener('click', () => {
+          const playerEl = document.getElementById('quran-player');
+          if (playerEl) playerEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          qpLoadAndPlay(qpLong, 0, true);
+        });
         const toggleBtn = card.querySelector('.toggle-surah-btn');
         const copyBtn = card.querySelector('.copy-surah-btn');
         const bodyDiv = card.querySelector('.surah-body');
@@ -1864,6 +2412,7 @@
 
     renderDuas();
     renderQuran();
+    initQuranPlayer();
     renderAdhkar();
     renderTasbeehChips();
     updateTasbeehUI();
