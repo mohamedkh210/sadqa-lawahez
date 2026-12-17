@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#174940"/>
+      <stop offset="100%" stop-color="#0d2b25"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ebd59a"/>
+      <stop offset="100%" stop-color="#b99244"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <rect x="28" y="28" width="456" height="456" rx="88" fill="none" stroke="url(#gold)" stroke-width="5" opacity="0.65"/>
+  <rect x="44" y="44" width="424" height="424" rx="74" fill="none" stroke="url(#gold)" stroke-width="2.5" opacity="0.35"/>
+  <g transform="translate(256, 232)" fill="url(#gold)">
+    <path d="M0-112L24-30L112 0L24 30L0 112L-24 30L-112 0L-24-30Z" opacity="0.95"/>
+    <path d="M0-78L18-22L78 0L18 22L0 78L-18 22L-78 0L-18-22Z" transform="rotate(45)" opacity="0.65"/>
+    <circle r="24" fill="#0f2f29"/>
+    <circle r="11" fill="url(#gold)"/>
+  </g>
+  <text x="256" y="405" text-anchor="middle" font-family="serif" font-size="44" font-weight="700" fill="url(#gold)">صدقة جارية</text>
+</svg>

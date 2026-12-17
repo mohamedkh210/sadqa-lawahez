@@ -1,0 +1,21 @@
+{
+  "name": "صدقة جارية — لواحظ محمد خاطر",
+  "short_name": "صدقة جارية",
+  "description": "صدقة جارية عن روح المغفور لها بإذن الله تعالى لواحظ محمد خاطر — أدعية، قرآن، أذكار الصباح والمساء والنوم والاستيقاظ، ومسبحة إلكترونية.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f7f4ee",
+  "theme_color": "#133f38",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
