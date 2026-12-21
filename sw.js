@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sadqa-lawahez-v4';
+const CACHE_NAME = 'sadqa-lawahez-v5';
 const ASSETS = [
   './',
   './index.html',

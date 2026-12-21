@@ -376,6 +376,16 @@
       border-right: 4px solid #8a6427;
     }
 
+    .content-card.prayer-style {
+      border-right: 4px solid #14433b;
+    }
+
+    .sub-tab.active.prayer {
+      background-color: #14433b;
+      border-color: #c9a65c;
+      color: #f7f0e2;
+    }
+
     .sub-tab.active.evening {
       background-color: #3a1f30;
       border-color: #3a1f30;
@@ -1117,6 +1127,7 @@
         <button class="sub-tab evening" type="button" data-sub="evening" id="sub-tab-evening">أذكار المساء (12)</button>
         <button class="sub-tab sleep" type="button" data-sub="sleep" id="sub-tab-sleep">أذكار النوم (5)</button>
         <button class="sub-tab wake" type="button" data-sub="wake" id="sub-tab-wake">أذكار الاستيقاظ (3)</button>
+        <button class="sub-tab prayer" type="button" data-sub="prayer" id="sub-tab-prayer">أذكار بعد الصلاة (9)</button>
       </div>
       <div class="section-meta">
         <span class="section-label" id="adhkar-heading">أذكار الصباح</span>
@@ -1428,6 +1439,62 @@
           source: 'مرة واحدة · رواه البخاري',
           count: 1
         }
+      ],
+      prayer: [
+        {
+          id: 'p1',
+          text: 'أَسْتَغْفِرُ اللَّهَ.',
+          source: 'ثلاث مرات · رواه مسلم',
+          count: 3
+        },
+        {
+          id: 'p2',
+          text: 'اللَّهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ، تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ.',
+          source: 'مرة واحدة · رواه مسلم',
+          count: 1
+        },
+        {
+          id: 'p3',
+          text: 'لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، اللَّهُمَّ لَا مَانِعَ لِمَا أَعْطَيْتَ، وَلَا مُعْطِيَ لِمَا مَنَعْتَ، وَلَا يَنْفَعُ ذَا الْجَدِّ مِنْكَ الْجَدُّ.',
+          source: 'مرة واحدة · متفق عليه',
+          count: 1
+        },
+        {
+          id: 'p4',
+          text: 'سُبْحَانَ اللَّهِ.',
+          source: 'ثلاثًا وثلاثين مرة · رواه مسلم',
+          count: 33
+        },
+        {
+          id: 'p5',
+          text: 'الْحَمْدُ لِلَّهِ.',
+          source: 'ثلاثًا وثلاثين مرة · رواه مسلم',
+          count: 33
+        },
+        {
+          id: 'p6',
+          text: 'اللَّهُ أَكْبَرُ.',
+          source: 'ثلاثًا وثلاثين مرة · رواه مسلم',
+          count: 33
+        },
+        {
+          id: 'p7',
+          text: 'لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ.',
+          source: 'تمام المائة (مرة واحدة) · رواه مسلم',
+          count: 1
+        },
+        {
+          id: 'p8',
+          text: 'اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ.',
+          source: 'آية الكرسي دبر كل صلاة مكتوبة · رواه النسائي',
+          count: 1
+        },
+        {
+          id: 'p9',
+          text: 'اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ، وَشُكْرِكَ، وَحُسْنِ عِبَادَتِكَ.',
+          source: 'مرة واحدة · رواه أبو داود والنسائي',
+          count: 1
+        }
       ]
     };
 
@@ -1678,7 +1745,7 @@
         ctx.fillStyle = goldColor;
         ctx.fillText('إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ', W / 2, 152);
 
-        const duaLabel = type === 'sleep' ? 'أذكار النوم' : type === 'wake' ? 'أذكار الاستيقاظ' : 'دعاء للمرحومة بإذن الله تعالى';
+        const duaLabel = type === 'sleep' ? 'أذكار النوم' : type === 'wake' ? 'أذكار الاستيقاظ' : type === 'prayer' ? 'أذكار بعد الصلاة' : 'دعاء للمرحومة بإذن الله تعالى';
         ctx.font = '600 30px Tajawal, sans-serif';
         ctx.fillStyle = '#c8d1cb';
         ctx.fillText(duaLabel, W / 2, 224);
@@ -2184,12 +2251,14 @@
         morning: 'أذكار الصباح',
         evening: 'أذكار المساء',
         sleep: 'أذكار النوم',
-        wake: 'أذكار الاستيقاظ'
+        wake: 'أذكار الاستيقاظ',
+        prayer: 'أذكار بعد الصلاة'
       };
       document.getElementById('sub-tab-morning').textContent = `أذكار الصباح (${ADHKAR_DATA.morning.length})`;
       document.getElementById('sub-tab-evening').textContent = `أذكار المساء (${ADHKAR_DATA.evening.length})`;
       document.getElementById('sub-tab-sleep').textContent = `أذكار النوم (${ADHKAR_DATA.sleep.length})`;
       document.getElementById('sub-tab-wake').textContent = `أذكار الاستيقاظ (${ADHKAR_DATA.wake.length})`;
+      document.getElementById('sub-tab-prayer').textContent = `أذكار بعد الصلاة (${ADHKAR_DATA.prayer.length})`;
       document.getElementById('adhkar-heading').textContent = headings[sub] || 'أذكار';
 
       list.forEach((item, idx) => {
