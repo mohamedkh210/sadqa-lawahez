@@ -1018,6 +1018,194 @@
       box-shadow: 0 0 0 1.5px rgba(201, 166, 92, 0.45), var(--shadow-sm);
     }
 
+    /* === Built-in Quran Video Studio === */
+    .vs-launch-card {
+      background: linear-gradient(155deg, #131910 0%, #17150d 58%, #100e09 100%);
+      border: 1px solid rgba(201, 166, 92, 0.42);
+      border-radius: 18px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-sm);
+    }
+    .vs-launch-info {
+      flex: 1;
+      min-width: 190px;
+      text-align: right;
+    }
+    .vs-launch-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--gold-light);
+      margin-bottom: 2px;
+    }
+    .vs-launch-desc {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+    .vs-open-btn {
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 800;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      background: linear-gradient(135deg, #ebd288 0%, #c9a65c 55%, #a58034 100%);
+      color: #171207;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+      white-space: nowrap;
+    }
+    .vs-open-btn:active {
+      transform: scale(0.98);
+    }
+    .vs-modal-box {
+      max-width: 680px !important;
+      width: 100%;
+      max-height: 92vh;
+      overflow-y: auto;
+      text-align: right !important;
+      padding: 20px 18px 22px !important;
+    }
+    .vs-modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .vs-modal-head h3 {
+      margin: 0 !important;
+      font-size: 18px;
+      color: var(--gold-light);
+    }
+    .vs-close-x {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(201, 166, 92, 0.35);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--gold-light);
+      font-size: 18px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .vs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 12px;
+      margin-bottom: 12px;
+    }
+    .vs-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .vs-field.full {
+      grid-column: 1 / -1;
+    }
+    .vs-field label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold-light);
+    }
+    .vs-select,
+    .vs-input {
+      font-family: inherit;
+      font-size: 13.5px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid rgba(201, 166, 92, 0.34);
+      background: #0f0d09;
+      color: #f4ecdc;
+      width: 100%;
+    }
+    .vs-check-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin: 4px 0 12px;
+      font-size: 12.5px;
+      color: var(--text-body);
+    }
+    .vs-check-row label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+    .vs-preview-wrap {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #040804;
+      border-radius: 14px;
+      border: 1px solid rgba(201, 166, 92, 0.35);
+      overflow: hidden;
+      margin-bottom: 10px;
+      position: relative;
+    }
+    .vs-preview-wrap canvas,
+    .vs-preview-wrap video {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+    }
+    .vs-progress-bar {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+      margin-bottom: 6px;
+      display: none;
+    }
+    .vs-progress-bar.active {
+      display: block;
+    }
+    .vs-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #bfa04e, #ebd288);
+      transition: width 0.12s linear;
+    }
+    .vs-status {
+      font-size: 12.5px;
+      color: var(--gold-light);
+      min-height: 20px;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+    .vs-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .vs-actions button {
+      flex: 1;
+      min-width: 140px;
+    }
+    .vs-card-btn {
+      background: rgba(201, 166, 92, 0.14) !important;
+      color: var(--gold-light) !important;
+      border: 1px solid rgba(201, 166, 92, 0.45) !important;
+      font-weight: 700 !important;
+    }
+    @media (max-width: 520px) {
+      .vs-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -1117,6 +1305,14 @@
         <audio id="qp-audio" preload="none"></audio>
       </div>
 
+      <div class="vs-launch-card" aria-label="صانع فيديوهات القرآن">
+        <div class="vs-launch-info">
+          <div class="vs-launch-title">🎬 استخراج فيديو للآيات بصوت المنشاوي</div>
+          <div class="vs-launch-desc">اختر أي سورة وحدد الآيات لاستخراج فيديو أفقي بتاريخ اليوم والصدقة الجارية جاهز للتحميل والنشر.</div>
+        </div>
+        <button type="button" class="vs-open-btn" id="vs-open-btn">إنشاء فيديو</button>
+      </div>
+
       <div class="cards-stack" id="quran-list"></div>
     </section>
 
@@ -1180,6 +1376,71 @@
     </div>
   </div>
 
+  <!-- Built-in Quran Video Studio Modal -->
+  <div class="modal-backdrop" id="video-studio-modal" role="dialog" aria-modal="true" aria-labelledby="vs-modal-title">
+    <div class="modal-box vs-modal-box">
+      <div class="vs-modal-head">
+        <h3 id="vs-modal-title">🎬 استخراج فيديو قرآني (صدقة جارية)</h3>
+        <button type="button" class="vs-close-x" id="vs-close-btn" aria-label="إغلاق">×</button>
+      </div>
+
+      <div class="vs-grid">
+        <div class="vs-field full">
+          <label for="vs-surah">اختر السورة</label>
+          <select id="vs-surah" class="vs-select"></select>
+        </div>
+        <div class="vs-field">
+          <label for="vs-from">من آية</label>
+          <select id="vs-from" class="vs-select"></select>
+        </div>
+        <div class="vs-field">
+          <label for="vs-to">إلى آية</label>
+          <select id="vs-to" class="vs-select"></select>
+        </div>
+        <div class="vs-field">
+          <label for="vs-edition">تلاوة المنشاوي</label>
+          <select id="vs-edition" class="vs-select">
+            <option value="murattal" selected>المرتل</option>
+            <option value="mujawwad">المجود</option>
+          </select>
+        </div>
+        <div class="vs-field">
+          <label for="vs-quality">جودة الفيديو (Landscape 16:9)</label>
+          <select id="vs-quality" class="vs-select">
+            <option value="720" selected>HD 1280×720 (سريع ومناسب للموبايل)</option>
+            <option value="1080">Full HD 1920×1080</option>
+          </select>
+        </div>
+        <div class="vs-field full">
+          <label for="vs-date-input">اليوم والتاريخ (يتحدث تلقائيًا كل يوم)</label>
+          <input type="text" id="vs-date-input" class="vs-input" />
+        </div>
+      </div>
+
+      <div class="vs-check-row">
+        <label><input type="checkbox" id="vs-basmala" checked /> إضافة البسملة في البداية</label>
+        <label><input type="checkbox" id="vs-monitor-audio" /> سماع الصوت أثناء التسجيل</label>
+      </div>
+
+      <div class="vs-preview-wrap">
+        <canvas id="vs-canvas" width="1280" height="720"></canvas>
+        <video id="vs-video-result" controls playsinline style="display:none;"></video>
+      </div>
+
+      <div class="vs-progress-bar" id="vs-progress-bar">
+        <div class="vs-progress-fill" id="vs-progress-fill"></div>
+      </div>
+      <div class="vs-status" id="vs-status">اختر السورة والآيات ثم اضغط «استخراج الفيديو».</div>
+
+      <div class="vs-actions">
+        <button type="button" class="btn-primary" id="vs-generate-btn">▶ استخراج الفيديو</button>
+        <button type="button" class="btn-secondary" id="vs-cancel-btn" style="display:none;">إلغاء التسجيل</button>
+        <button type="button" class="btn-primary" id="vs-download-btn" style="display:none;">⬇️ تحميل الفيديو</button>
+        <button type="button" class="btn-secondary" id="vs-share-btn" style="display:none;">مشاركة</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Install Guide Modal -->
   <div class="modal-backdrop" id="install-modal" role="dialog" aria-modal="true" aria-labelledby="install-modal-title">
     <div class="modal-box">
@@ -1191,6 +1452,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <script src="./mp4-muxer.min.js"></script>
   <script>
     const DUAS = [
       'اللَّهُمَّ اغْفِرْ لِلَوَاحِظ مُحَمَّد خَاطِر، وَارْحَمْهَا، وَعَافِهَا، وَاعْفُ عَنْهَا، وَأَكْرِمْ نُزُلَهَا، وَوَسِّعْ مُدْخَلَهَا، وَاغْسِلْهَا بِالْمَاءِ وَالثَّلْجِ وَالْبَرَدِ، وَنَقِّهَا مِنَ الْخَطَايَا كَمَا يُنَقَّى الثَّوْبُ الْأَبْيَضُ مِنَ الدَّنَسِ.',
@@ -2360,6 +2622,7 @@
           <p class="source-text">${item.note}</p>
           <div class="card-actions">
             <button class="mini-btn qp-listen-btn" type="button">▶ استماع بصوت المنشاوي</button>
+            <button class="mini-btn vs-card-btn" type="button">🎬 إنشاء فيديو</button>
             <button class="mini-btn copy-short-btn" type="button">نسخ الآيات</button>
           </div>
         `;
@@ -2368,6 +2631,9 @@
           const playerEl = document.getElementById('quran-player');
           if (playerEl) playerEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
           qpLoadAndPlay(qpItem, 0, true);
+        });
+        card.querySelector('.vs-card-btn').addEventListener('click', () => {
+          if (qpItem && window.openVideoStudio) window.openVideoStudio(qpItem.key);
         });
         card.querySelector('.copy-short-btn').addEventListener('click', () => {
           copyText(`${item.title}\n${item.text}`, `تم نسخ ${item.title}`);
@@ -2385,6 +2651,7 @@
           <p class="source-text">${s.note}</p>
           <div class="card-actions">
             <button class="mini-btn qp-listen-btn listen-long-btn" type="button">▶ استماع بصوت المنشاوي</button>
+            <button class="mini-btn vs-card-btn" type="button">🎬 إنشاء فيديو</button>
             <button class="count-btn toggle-surah-btn" type="button">قراءة ${s.title} كاملة</button>
             <button class="mini-btn copy-surah-btn" type="button" style="display:none;">نسخ السورة</button>
           </div>
@@ -2398,6 +2665,9 @@
           const playerEl = document.getElementById('quran-player');
           if (playerEl) playerEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
           qpLoadAndPlay(qpLong, 0, true);
+        });
+        card.querySelector('.vs-card-btn').addEventListener('click', () => {
+          if (window.openVideoStudio) window.openVideoStudio(`surah_${s.number}`);
         });
         const toggleBtn = card.querySelector('.toggle-surah-btn');
         const copyBtn = card.querySelector('.copy-surah-btn');
@@ -2677,9 +2947,1077 @@
       }
     });
 
+    // === Built-in Landscape Quran Video Studio ===
+    function initVideoStudio() {
+      const VS_SURAHS = [
+        { key: 'surah_67', label: 'سورة الملك (٣٠ آية)', name: 'الملك', surah: 67, min: 1, max: 30, defaultFrom: 1, defaultTo: 3 },
+        { key: 'surah_36', label: 'سورة يس (٨٣ آية)', name: 'يس', surah: 36, min: 1, max: 83, defaultFrom: 1, defaultTo: 5 },
+        { key: 'fatiha', label: 'سورة الفاتحة (٧ آيات)', name: 'الفاتحة', surah: 1, min: 1, max: 7, defaultFrom: 1, defaultTo: 7 },
+        { key: 'kursi', label: 'آية الكرسي (البقرة ٢٥٥)', name: 'البقرة', surah: 2, min: 255, max: 255, defaultFrom: 255, defaultTo: 255 },
+        { key: 'baqarah_end', label: 'أواخر سورة البقرة (٢٨٥–٢٨٦)', name: 'البقرة', surah: 2, min: 285, max: 286, defaultFrom: 285, defaultTo: 286 },
+        { key: 'ikhlas', label: 'سورة الإخلاص (٤ آيات)', name: 'الإخلاص', surah: 112, min: 1, max: 4, defaultFrom: 1, defaultTo: 4 },
+        { key: 'falaq', label: 'سورة الفلق (٥ آيات)', name: 'الفلق', surah: 113, min: 1, max: 5, defaultFrom: 1, defaultTo: 5 },
+        { key: 'nas', label: 'سورة الناس (٦ آيات)', name: 'الناس', surah: 114, min: 1, max: 6, defaultFrom: 1, defaultTo: 6 },
+        { key: 'kafirun', label: 'سورة الكافرون (٦ آيات)', name: 'الكافرون', surah: 109, min: 1, max: 6, defaultFrom: 1, defaultTo: 6 }
+      ];
+
+      const modal = document.getElementById('video-studio-modal');
+      const openBtn = document.getElementById('vs-open-btn');
+      const closeBtn = document.getElementById('vs-close-btn');
+      const surahSel = document.getElementById('vs-surah');
+      const fromSel = document.getElementById('vs-from');
+      const toSel = document.getElementById('vs-to');
+      const editionSel = document.getElementById('vs-edition');
+      const qualitySel = document.getElementById('vs-quality');
+      const dateInput = document.getElementById('vs-date-input');
+      const basmalaChk = document.getElementById('vs-basmala');
+      const monitorChk = document.getElementById('vs-monitor-audio');
+      const canvas = document.getElementById('vs-canvas');
+      const videoEl = document.getElementById('vs-video-result');
+      const progressBar = document.getElementById('vs-progress-bar');
+      const progressFill = document.getElementById('vs-progress-fill');
+      const statusEl = document.getElementById('vs-status');
+      const generateBtn = document.getElementById('vs-generate-btn');
+      const cancelBtn = document.getElementById('vs-cancel-btn');
+      const downloadBtn = document.getElementById('vs-download-btn');
+      const shareBtn = document.getElementById('vs-share-btn');
+
+      if (!modal || !canvas || !surahSel) return;
+
+      const textCache = {};
+      let activeJob = null;
+      let lastBlob = null;
+      let lastUrl = '';
+      let lastFileName = '';
+
+      function formatTodayArabic() {
+        const now = new Date();
+        try {
+          const weekday = new Intl.DateTimeFormat('ar-EG', { weekday: 'long' }).format(now);
+          const month = new Intl.DateTimeFormat('ar-EG', { month: 'long' }).format(now);
+          return `${weekday} · ${now.getDate()} ${month} ${now.getFullYear()}`;
+        } catch (e) {
+          return `${now.getDate()}/${now.getMonth() + 1}/${now.getFullYear()}`;
+        }
+      }
+
+      function pad3(n) {
+        return String(n).padStart(3, '0');
+      }
+
+      function stripLeadingBasmala(text, surahNum, ayahNum) {
+        if (surahNum === 1 || surahNum === 9 || ayahNum !== 1) return text.trim();
+        const cleaned = text.replace(/^بِسْمِ\s+ٱللَّهِ\s+ٱلرَّحْمَٰنِ\s+ٱلرَّحِيمِ\s*/u, '');
+        return cleaned.trim() || text.trim();
+      }
+
+      function getCurrentSurah() {
+        return VS_SURAHS.find(s => s.key === surahSel.value) || VS_SURAHS[0];
+      }
+
+      function populateSurahSelect() {
+        surahSel.innerHTML = '';
+        VS_SURAHS.forEach(s => {
+          const opt = document.createElement('option');
+          opt.value = s.key;
+          opt.textContent = s.label;
+          surahSel.appendChild(opt);
+        });
+      }
+
+      function populateAyahSelects(surahItem) {
+        fromSel.innerHTML = '';
+        toSel.innerHTML = '';
+        for (let i = surahItem.min; i <= surahItem.max; i++) {
+          const o1 = document.createElement('option');
+          o1.value = String(i);
+          o1.textContent = `آية ${toArabicDigits(i)} (${i})`;
+          fromSel.appendChild(o1);
+
+          const o2 = document.createElement('option');
+          o2.value = String(i);
+          o2.textContent = `آية ${toArabicDigits(i)} (${i})`;
+          toSel.appendChild(o2);
+        }
+        fromSel.value = String(surahItem.defaultFrom);
+        toSel.value = String(surahItem.defaultTo);
+        basmalaChk.checked = surahItem.surah !== 1 && surahItem.surah !== 9 && surahItem.defaultFrom === 1;
+      }
+
+      async function fetchSurahAyahTexts(surahNum) {
+        if (textCache[surahNum]) return textCache[surahNum];
+        const res = await fetch(`https://api.alquran.cloud/v1/surah/${surahNum}/quran-uthmani`);
+        if (!res.ok) throw new Error('تعذر تحميل نص الآيات');
+        const json = await res.json();
+        if (!json || !json.data || !Array.isArray(json.data.ayahs)) {
+          throw new Error('صيغة غير متوقعة لنص السورة');
+        }
+        const map = {};
+        json.data.ayahs.forEach(a => {
+          map[a.numberInSurah] = stripLeadingBasmala(a.text, surahNum, a.numberInSurah);
+        });
+        textCache[surahNum] = map;
+        return map;
+      }
+
+      async function fetchAudioBuffer(audioCtx, surahNum, ayahNum, edition, signal) {
+        const code = `${pad3(surahNum)}${pad3(ayahNum)}.mp3`;
+        const urls = edition === 'mujawwad'
+          ? [
+              `https://everyayah.com/data/Minshawy_Mujawwad_192kbps/${code}`,
+              `https://verses.quran.foundation/Minshawi/Mujawwad/mp3/${code}`
+            ]
+          : [
+              `https://everyayah.com/data/Minshawy_Murattal_128kbps/${code}`,
+              `https://verses.quran.foundation/Minshawi/Murattal/mp3/${code}`
+            ];
+
+        let lastErr = null;
+        for (const url of urls) {
+          try {
+            const res = await fetch(url, { mode: 'cors', signal });
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            const arr = await res.arrayBuffer();
+            return await audioCtx.decodeAudioData(arr.slice(0));
+          } catch (err) {
+            if (signal && signal.aborted) throw err;
+            lastErr = err;
+          }
+        }
+        throw lastErr || new Error('تعذر تحميل الصوت');
+      }
+
+      function rrect(ctx, x, y, w, h, r) {
+        const rad = Math.min(r, w / 2, h / 2);
+        ctx.beginPath();
+        ctx.moveTo(x + rad, y);
+        ctx.arcTo(x + w, y, x + w, y + h, rad);
+        ctx.arcTo(x + w, y + h, x, y + h, rad);
+        ctx.arcTo(x, y + h, x, y, rad);
+        ctx.arcTo(x, y, x + w, y, rad);
+        ctx.closePath();
+      }
+
+      function wrapArabicLines(ctx, text, maxWidth) {
+        const words = text.trim().split(/\s+/);
+        const lines = [];
+        let cur = '';
+        for (const w of words) {
+          const test = cur ? `${cur} ${w}` : w;
+          if (ctx.measureText(test).width <= maxWidth || !cur) {
+            cur = test;
+          } else {
+            lines.push(cur);
+            cur = w;
+          }
+        }
+        if (cur) lines.push(cur);
+        return lines;
+      }
+
+      function drawFrame(ctx, W, H, opts) {
+        const s = W / 1920;
+        ctx.save();
+        ctx.clearRect(0, 0, W, H);
+
+        // 1. Deep dark olive-black radial backdrop (matching Facebook player)
+        const bgGrad = ctx.createRadialGradient(W * 0.5, 0, 20 * s, W * 0.5, H * 0.4, W * 0.78);
+        bgGrad.addColorStop(0, '#0b160c');
+        bgGrad.addColorStop(0.55, '#050a05');
+        bgGrad.addColorStop(1, '#030603');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, W, H);
+
+        // 2. Top handle pill
+        ctx.fillStyle = 'rgba(182, 155, 86, 0.38)';
+        rrect(ctx, (W - 112 * s) / 2, 34 * s, 112 * s, 7 * s, 4 * s);
+        ctx.fill();
+
+        // 3. Today's day & date pill at the top
+        const dateText = opts.dayAndDate || formatTodayArabic();
+        ctx.font = `700 ${30 * s}px Tajawal, sans-serif`;
+        ctx.direction = 'rtl';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        const dateW = Math.max(320 * s, ctx.measureText(dateText).width + 72 * s);
+        const dateH = 54 * s;
+        const dateX = (W - dateW) / 2;
+        const dateY = 56 * s;
+        ctx.fillStyle = 'rgba(212, 175, 85, 0.08)';
+        ctx.strokeStyle = 'rgba(212, 175, 85, 0.28)';
+        ctx.lineWidth = 1.5 * s;
+        rrect(ctx, dateX, dateY, dateW, dateH, 27 * s);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = '#e6cf8b';
+        ctx.fillText(dateText, W / 2, dateY + dateH / 2 + 1 * s);
+
+        // 4. Header row: Gold glowing Surah circle on the right + Surah Name & Reciter
+        const padX = 84 * s;
+        const badgeR = 63 * s;
+        const badgeCx = W - padX - badgeR;
+        const badgeCy = 204 * s;
+
+        ctx.save();
+        ctx.shadowColor = 'rgba(212, 175, 85, 0.36)';
+        ctx.shadowBlur = 32 * s;
+        const badgeGrad = ctx.createRadialGradient(
+          badgeCx - 18 * s, badgeCy - 22 * s, 6 * s,
+          badgeCx, badgeCy, badgeR
+        );
+        badgeGrad.addColorStop(0, '#f8e9b8');
+        badgeGrad.addColorStop(0.5, '#dfc06e');
+        badgeGrad.addColorStop(1, '#9b7a2c');
+        ctx.fillStyle = badgeGrad;
+        ctx.beginPath();
+        ctx.arc(badgeCx, badgeCy, badgeR, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        ctx.strokeStyle = 'rgba(255, 241, 198, 0.75)';
+        ctx.lineWidth = 3 * s;
+        ctx.beginPath();
+        ctx.arc(badgeCx, badgeCy, badgeR, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.fillStyle = '#ffffff';
+        ctx.textAlign = 'center';
+        ctx.font = `700 ${22 * s}px Tajawal, sans-serif`;
+        ctx.fillText('سورة', badgeCx, badgeCy - 22 * s);
+        ctx.font = `700 ${42 * s}px Tajawal, sans-serif`;
+        ctx.fillText(toArabicDigits(opts.surahNumber), badgeCx, badgeCy + 18 * s);
+
+        // Surah name & reciter next to badge
+        const textRightX = badgeCx - badgeR - 28 * s;
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#f2efe6';
+        ctx.font = `700 ${40 * s}px Tajawal, sans-serif`;
+        ctx.fillText(opts.surahName, textRightX, badgeCy - 20 * s);
+        ctx.fillStyle = '#d4af55';
+        ctx.font = `700 ${34 * s}px Tajawal, sans-serif`;
+        ctx.fillText('محمد صديق المنشاوي', textRightX, badgeCy + 28 * s);
+
+        // Minimal eye circle on the left (matching Facebook player)
+        const eyeR = 34 * s;
+        const eyeCx = padX + eyeR;
+        const eyeCy = badgeCy;
+        ctx.fillStyle = 'rgba(182, 155, 86, 0.08)';
+        ctx.strokeStyle = 'rgba(182, 155, 86, 0.28)';
+        ctx.lineWidth = 1.5 * s;
+        ctx.beginPath();
+        ctx.arc(eyeCx, eyeCy, eyeR, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.strokeStyle = '#c5b482';
+        ctx.lineWidth = 2.2 * s;
+        ctx.beginPath();
+        ctx.moveTo(eyeCx - 16 * s, eyeCy);
+        ctx.quadraticCurveTo(eyeCx, eyeCy - 14 * s, eyeCx + 16 * s, eyeCy);
+        ctx.quadraticCurveTo(eyeCx, eyeCy + 14 * s, eyeCx - 16 * s, eyeCy);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(eyeCx, eyeCy, 4.5 * s, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // 5. Main Verse Box (clean verse-by-verse, NO word dimming/highlighting)
+        const boxX = padX;
+        const boxY = 304 * s;
+        const boxW = W - padX * 2;
+        const boxH = 382 * s;
+        ctx.fillStyle = '#11130b';
+        ctx.strokeStyle = 'rgba(196, 173, 108, 0.28)';
+        ctx.lineWidth = 1.5 * s;
+        rrect(ctx, boxX, boxY, boxW, boxH, 34 * s);
+        ctx.fill();
+        ctx.stroke();
+
+        const verseAlpha = typeof opts.verseAlpha === 'number' ? opts.verseAlpha : 1;
+        const verseYOffset = typeof opts.verseYOffset === 'number' ? opts.verseYOffset * s : 0;
+
+        if (opts.verseText && verseAlpha > 0.01) {
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, Math.min(1, verseAlpha));
+          ctx.fillStyle = '#f2efe6';
+          ctx.direction = 'rtl';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+
+          const maxTextW = boxW - 140 * s;
+          let fontSize = opts.isBasmala ? 66 : 62;
+          let lines = [];
+          while (fontSize >= 32) {
+            ctx.font = `400 ${fontSize * s}px Amiri, serif`;
+            lines = wrapArabicLines(ctx, opts.verseText, maxTextW);
+            const totalH = lines.length * (fontSize * 1.9 * s);
+            if (totalH <= boxH - 64 * s) break;
+            fontSize -= 4;
+          }
+
+          const lineH = fontSize * 1.88 * s;
+          const totalBlockH = lines.length * lineH;
+          const startY = boxY + (boxH - totalBlockH) / 2 + lineH / 2 + verseYOffset;
+
+          lines.forEach((line, idx) => {
+            const y = startY + idx * lineH;
+            const isLast = idx === lines.length - 1;
+            if (isLast && !opts.isBasmala && opts.ayahNumber) {
+              const badgeSize = Math.max(36, Math.round(fontSize * 0.72)) * s;
+              const gap = 16 * s;
+              const textW = ctx.measureText(line).width;
+              const shiftRight = (badgeSize + gap) / 2;
+              ctx.fillText(line, W / 2 + shiftRight, y);
+
+              const numCx = W / 2 + shiftRight - textW / 2 - gap - badgeSize / 2;
+              ctx.strokeStyle = 'rgba(242, 239, 230, 0.75)';
+              ctx.lineWidth = 2 * s;
+              ctx.beginPath();
+              ctx.arc(numCx, y + 2 * s, badgeSize / 2, 0, Math.PI * 2);
+              ctx.stroke();
+
+              ctx.font = `700 ${Math.round(badgeSize * 0.56)}px Tajawal, sans-serif`;
+              ctx.fillText(toArabicDigits(opts.ayahNumber), numCx, y + 3 * s);
+              ctx.font = `400 ${fontSize * s}px Amiri, serif`;
+            } else {
+              ctx.fillText(line, W / 2, y);
+            }
+          });
+          ctx.restore();
+        }
+
+        // 6. Continuous progress bar + timestamps
+        const barY = 738 * s;
+        const barH = 11 * s;
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.11)';
+        rrect(ctx, padX, barY, boxW, barH, 6 * s);
+        ctx.fill();
+
+        const pct = Math.max(0, Math.min(1, opts.progress || 0));
+        if (pct > 0) {
+          const fillW = Math.max(barH, boxW * pct);
+          const pGrad = ctx.createLinearGradient(padX, barY, padX + fillW, barY);
+          pGrad.addColorStop(0, '#bfa04e');
+          pGrad.addColorStop(1, '#ebd288');
+          ctx.fillStyle = pGrad;
+          rrect(ctx, padX, barY, fillW, barH, 6 * s);
+          ctx.fill();
+        }
+
+        ctx.direction = 'ltr';
+        ctx.font = `italic 400 ${26 * s}px Tajawal, sans-serif`;
+        ctx.fillStyle = 'rgba(220, 214, 196, 0.72)';
+        ctx.textAlign = 'left';
+        ctx.fillText(fmtTime(opts.elapsedSec || 0), padX, barY + 40 * s);
+        ctx.textAlign = 'right';
+        ctx.fillText(`-${fmtTime(opts.remainingSec || 0)}`, W - padX, barY + 40 * s);
+
+        // 7. Minimalist transport controls (<<  ||  >>)
+        const ctrlY = 856 * s;
+        // Center pause bars
+        ctx.fillStyle = '#ece6d6';
+        rrect(ctx, W / 2 - 24 * s, ctrlY - 27 * s, 16 * s, 54 * s, 4 * s);
+        ctx.fill();
+        rrect(ctx, W / 2 + 8 * s, ctrlY - 27 * s, 16 * s, 54 * s, 4 * s);
+        ctx.fill();
+
+        // Left & right circles with arrows
+        const drawSkipBtn = (cx, dir) => {
+          ctx.strokeStyle = 'rgba(196, 173, 108, 0.3)';
+          ctx.lineWidth = 1.5 * s;
+          ctx.beginPath();
+          ctx.arc(cx, ctrlY, 39 * s, 0, Math.PI * 2);
+          ctx.stroke();
+
+          ctx.fillStyle = '#ece6d6';
+          for (const offset of [-9 * s, 5 * s]) {
+            ctx.beginPath();
+            if (dir === 'left') {
+              ctx.moveTo(cx + offset - 7 * s, ctrlY);
+              ctx.lineTo(cx + offset + 7 * s, ctrlY - 9 * s);
+              ctx.lineTo(cx + offset + 7 * s, ctrlY + 9 * s);
+            } else {
+              ctx.moveTo(cx + offset + 7 * s, ctrlY);
+              ctx.lineTo(cx + offset - 7 * s, ctrlY - 9 * s);
+              ctx.lineTo(cx + offset - 7 * s, ctrlY + 9 * s);
+            }
+            ctx.closePath();
+            ctx.fill();
+          }
+        };
+        drawSkipBtn(W / 2 - 118 * s, 'left');
+        drawSkipBtn(W / 2 + 118 * s, 'right');
+
+        // 8. Bottom memorial divider & Sadaqah Jariyah footer
+        const footLineY = 958 * s;
+        ctx.strokeStyle = 'rgba(196, 173, 108, 0.22)';
+        ctx.lineWidth = 1.5 * s;
+        ctx.beginPath();
+        ctx.moveTo(padX, footLineY);
+        ctx.lineTo(W - padX, footLineY);
+        ctx.stroke();
+
+        const footTextY = 1010 * s;
+        ctx.direction = 'rtl';
+        ctx.font = `700 ${34 * s}px Tajawal, sans-serif`;
+        ctx.fillStyle = '#f2efe6';
+        ctx.textAlign = 'right';
+        ctx.fillText('صدقة جارية للمرحومة لواحظ محمد خاطر', W - padX, footTextY);
+
+        ctx.font = `700 ${30 * s}px Tajawal, sans-serif`;
+        ctx.fillStyle = '#d4af55';
+        ctx.textAlign = 'left';
+        ctx.fillText('توفيت يوم 2/10/2026', padX, footTextY);
+
+        // Optional global outro fade
+        if (typeof opts.outroAlpha === 'number' && opts.outroAlpha < 1) {
+          ctx.fillStyle = `rgba(3, 6, 3, ${Math.max(0, Math.min(1, 1 - opts.outroAlpha))})`;
+          ctx.fillRect(0, 0, W, H);
+        }
+
+        ctx.restore();
+      }
+
+      async function renderStaticPreview() {
+        if (activeJob) return;
+        const sItem = getCurrentSurah();
+        const fromAyah = parseInt(fromSel.value, 10) || sItem.min;
+        const is1080 = qualitySel.value === '1080';
+        const W = is1080 ? 1920 : 1280;
+        const H = is1080 ? 1080 : 720;
+        canvas.width = W;
+        canvas.height = H;
+        canvas.style.display = 'block';
+        videoEl.style.display = 'none';
+
+        if (document.fonts && document.fonts.ready) {
+          try { await document.fonts.ready; } catch (e) {}
+        }
+
+        const ctx = canvas.getContext('2d');
+        let sampleText = 'بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ';
+        let isBasmala = true;
+        let ayahNumber = null;
+
+        try {
+          const texts = await fetchSurahAyahTexts(sItem.surah);
+          if (texts[fromAyah]) {
+            sampleText = texts[fromAyah];
+            isBasmala = false;
+            ayahNumber = fromAyah;
+          }
+        } catch (e) {}
+
+        drawFrame(ctx, W, H, {
+          dayAndDate: dateInput.value.trim() || formatTodayArabic(),
+          surahNumber: sItem.surah,
+          surahName: sItem.name,
+          verseText: sampleText,
+          ayahNumber,
+          isBasmala,
+          progress: 0.28,
+          elapsedSec: 8,
+          remainingSec: 39,
+          verseAlpha: 1,
+          verseYOffset: 0
+        });
+      }
+
+      function pickRecorderMime() {
+        if (typeof MediaRecorder === 'undefined') return { mimeType: '', ext: 'webm' };
+        const candidates = [
+          { mimeType: 'video/mp4;codecs=avc1.42E01E,mp4a.40.2', ext: 'mp4' },
+          { mimeType: 'video/mp4', ext: 'mp4' },
+          { mimeType: 'video/webm;codecs=vp9,opus', ext: 'webm' },
+          { mimeType: 'video/webm;codecs=vp8,opus', ext: 'webm' },
+          { mimeType: 'video/webm', ext: 'webm' }
+        ];
+        for (const c of candidates) {
+          if (MediaRecorder.isTypeSupported(c.mimeType)) return c;
+        }
+        return { mimeType: '', ext: 'webm' };
+      }
+
+      function cleanupActiveJob() {
+        if (!activeJob) return;
+        const job = activeJob;
+        activeJob = null;
+        try { job.abortController.abort(); } catch (e) {}
+        if (job.rafId) cancelAnimationFrame(job.rafId);
+        if (job.intervalId) clearInterval(job.intervalId);
+        if (job.videoEncoder) {
+          try { if (job.videoEncoder.state !== 'closed') job.videoEncoder.close(); } catch (e) {}
+        }
+        if (job.audioEncoder) {
+          try { if (job.audioEncoder.state !== 'closed') job.audioEncoder.close(); } catch (e) {}
+        }
+        if (job.sources) {
+          job.sources.forEach(src => { try { src.stop(); } catch (e) {} });
+        }
+        if (job.recorder && job.recorder.state !== 'inactive') {
+          try { job.recorder.stop(); } catch (e) {}
+        }
+        if (job.audioCtx) {
+          try { job.audioCtx.close(); } catch (e) {}
+        }
+      }
+
+      function setBusyUI(busy) {
+        generateBtn.disabled = busy;
+        surahSel.disabled = busy;
+        fromSel.disabled = busy;
+        toSel.disabled = busy;
+        editionSel.disabled = busy;
+        qualitySel.disabled = busy;
+        dateInput.disabled = busy;
+        basmalaChk.disabled = busy;
+        cancelBtn.style.display = busy ? 'inline-block' : 'none';
+        progressBar.classList.toggle('active', busy);
+        if (busy) {
+          downloadBtn.style.display = 'none';
+          shareBtn.style.display = 'none';
+          videoEl.style.display = 'none';
+          canvas.style.display = 'block';
+        }
+      }
+
+      async function generateVideo() {
+        if (activeJob) return;
+        if (typeof MediaRecorder === 'undefined' || !canvas.captureStream) {
+          statusEl.textContent = 'متصفحك الحالي لا يدعم تصدير الفيديو المباشر، يُرجى استخدام Chrome أو Safari الحديث.';
+          return;
+        }
+
+        // Pause main Quran player if playing
+        const mainAudio = document.getElementById('qp-audio');
+        if (mainAudio && !mainAudio.paused) mainAudio.pause();
+
+        const sItem = getCurrentSurah();
+        let fromAyah = parseInt(fromSel.value, 10) || sItem.min;
+        let toAyah = parseInt(toSel.value, 10) || sItem.max;
+        if (toAyah < fromAyah) {
+          toAyah = fromAyah;
+          toSel.value = String(toAyah);
+        }
+
+        const edition = editionSel.value;
+        const includeBasmala = basmalaChk.checked && sItem.surah !== 1 && sItem.surah !== 9;
+        const is1080 = qualitySel.value === '1080';
+        const W = is1080 ? 1920 : 1280;
+        const H = is1080 ? 1080 : 720;
+        const dayAndDate = dateInput.value.trim() || formatTodayArabic();
+
+        const abortController = new AbortController();
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        const audioCtx = new AudioCtx();
+        if (audioCtx.state === 'suspended') {
+          try { await audioCtx.resume(); } catch (e) {}
+        }
+
+        activeJob = { abortController, audioCtx, rafId: 0, sources: [], recorder: null };
+        setBusyUI(true);
+        progressFill.style.width = '4%';
+
+        try {
+          if (document.fonts && document.fonts.ready) {
+            await document.fonts.ready;
+          }
+
+          statusEl.textContent = 'جاري تحميل نص الآيات بالرسم العثماني...';
+          const textMap = await fetchSurahAyahTexts(sItem.surah);
+
+          const queue = [];
+          if (includeBasmala) {
+            queue.push({
+              surah: 1,
+              ayah: 1,
+              isBasmala: true,
+              text: 'بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ'
+            });
+          }
+          for (let a = fromAyah; a <= toAyah; a++) {
+            queue.push({
+              surah: sItem.surah,
+              ayah: a,
+              isBasmala: false,
+              text: textMap[a] || ''
+            });
+          }
+
+          const segments = [];
+          const gapSec = 0.22;
+          let cursorSec = 0;
+
+          for (let i = 0; i < queue.length; i++) {
+            if (abortController.signal.aborted) return;
+            const item = queue[i];
+            statusEl.textContent = `جاري تحميل تلاوة المنشاوي (${i + 1} من ${queue.length})...`;
+            progressFill.style.width = `${Math.round(8 + ((i + 1) / queue.length) * 28)}%`;
+            const buffer = await fetchAudioBuffer(audioCtx, item.surah, item.ayah, edition, abortController.signal);
+            const start = cursorSec;
+            const dur = buffer.duration + gapSec;
+            segments.push({
+              ...item,
+              buffer,
+              start,
+              end: start + dur,
+              audioDur: buffer.duration
+            });
+            cursorSec += dur;
+          }
+
+          if (abortController.signal.aborted) return;
+
+          const outroSec = 0.8;
+          const totalAudioSec = cursorSec;
+          const totalDurationSec = totalAudioSec + outroSec;
+
+          canvas.width = W;
+          canvas.height = H;
+          const ctx = canvas.getContext('2d');
+
+          function drawAtTime(elapsed) {
+            const clampedAudio = Math.min(totalAudioSec, Math.max(0, elapsed));
+            let curIdx = segments.length - 1;
+            for (let idx = 0; idx < segments.length; idx++) {
+              if (elapsed < segments[idx].end) {
+                curIdx = idx;
+                break;
+              }
+            }
+            const curSeg = segments[curIdx];
+            const localT = Math.max(0, elapsed - curSeg.start);
+            const segLen = curSeg.end - curSeg.start;
+            const fadeIn = curIdx === 0 ? 1 : Math.min(1, localT / 0.42);
+            const fadeOut = Math.min(1, Math.max(0, (segLen - localT) / 0.35));
+            const verseAlpha = Math.min(fadeIn, fadeOut);
+            const verseYOffset = (1 - fadeIn) * 10;
+
+            let outroAlpha = 1;
+            if (elapsed > totalAudioSec) {
+              outroAlpha = Math.max(0, 1 - (elapsed - totalAudioSec) / outroSec);
+            }
+
+            drawFrame(ctx, W, H, {
+              dayAndDate,
+              surahNumber: sItem.surah,
+              surahName: sItem.name,
+              verseText: curSeg.text,
+              ayahNumber: curSeg.isBasmala ? null : curSeg.ayah,
+              isBasmala: curSeg.isBasmala,
+              progress: clampedAudio / Math.max(0.1, totalAudioSec),
+              elapsedSec: clampedAudio,
+              remainingSec: Math.max(0, totalAudioSec - clampedAudio),
+              verseAlpha,
+              verseYOffset,
+              outroAlpha
+            });
+            return { curSeg, clampedAudio };
+          }
+
+          async function tryWebCodecsMp4() {
+            if (
+              typeof VideoEncoder === 'undefined' ||
+              typeof AudioEncoder === 'undefined' ||
+              typeof VideoFrame === 'undefined' ||
+              typeof AudioData === 'undefined' ||
+              typeof Mp4Muxer === 'undefined' ||
+              typeof OfflineAudioContext === 'undefined'
+            ) {
+              return null;
+            }
+
+            const fps = 30;
+            const videoBitrate = is1080 ? 5000000 : 3200000;
+            const vCodecs = is1080
+              ? ['avc1.640028', 'avc1.4d0028', 'avc1.420028']
+              : ['avc1.64001f', 'avc1.4d001f', 'avc1.42001f'];
+
+            let chosenVCodec = null;
+            for (const c of vCodecs) {
+              try {
+                const sup = await VideoEncoder.isConfigSupported({
+                  codec: c,
+                  width: W,
+                  height: H,
+                  bitrate: videoBitrate,
+                  framerate: fps
+                });
+                if (sup && sup.supported) {
+                  chosenVCodec = c;
+                  break;
+                }
+              } catch (e) {}
+            }
+            if (!chosenVCodec) return null;
+
+            const sampleRate = 44100;
+            const channels = 2;
+            const aCandidates = [
+              { webCodecs: 'mp4a.40.2', muxer: 'aac', bitrate: 128000 },
+              { webCodecs: 'opus', muxer: 'opus', bitrate: 128000 }
+            ];
+            let chosenACodec = null;
+            for (const ac of aCandidates) {
+              try {
+                const sup = await AudioEncoder.isConfigSupported({
+                  codec: ac.webCodecs,
+                  sampleRate,
+                  numberOfChannels: channels,
+                  bitrate: ac.bitrate
+                });
+                if (sup && sup.supported) {
+                  chosenACodec = ac;
+                  break;
+                }
+              } catch (e) {}
+            }
+            if (!chosenACodec) return null;
+
+            // 1. Mix all ayah audio buffers into one exact-length stereo AudioBuffer
+            statusEl.textContent = 'جاري تجهيز ودمج الصوت...';
+            const totalSamples = Math.ceil(totalDurationSec * sampleRate);
+            const offlineCtx = new OfflineAudioContext(channels, totalSamples, sampleRate);
+            segments.forEach(seg => {
+              const src = offlineCtx.createBufferSource();
+              src.buffer = seg.buffer;
+              src.connect(offlineCtx.destination);
+              src.start(seg.start);
+            });
+            const mixedBuffer = await offlineCtx.startRendering();
+            if (abortController.signal.aborted) return null;
+
+            // 2. Setup Mp4Muxer (fast-start non-fragmented MP4 with exact duration header)
+            const target = new Mp4Muxer.ArrayBufferTarget();
+            const muxer = new Mp4Muxer.Muxer({
+              target,
+              video: { codec: 'avc', width: W, height: H },
+              audio: { codec: chosenACodec.muxer, numberOfChannels: channels, sampleRate },
+              fastStart: 'in-memory',
+              firstTimestampBehavior: 'offset'
+            });
+
+            let encoderError = null;
+            const videoEncoder = new VideoEncoder({
+              output: (chunk, meta) => muxer.addVideoChunk(chunk, meta),
+              error: e => { encoderError = e; }
+            });
+            const audioEncoder = new AudioEncoder({
+              output: (chunk, meta) => muxer.addAudioChunk(chunk, meta),
+              error: e => { encoderError = e; }
+            });
+            activeJob.videoEncoder = videoEncoder;
+            activeJob.audioEncoder = audioEncoder;
+
+            videoEncoder.configure({
+              codec: chosenVCodec,
+              width: W,
+              height: H,
+              bitrate: videoBitrate,
+              framerate: fps
+            });
+            audioEncoder.configure({
+              codec: chosenACodec.webCodecs,
+              sampleRate,
+              numberOfChannels: channels,
+              bitrate: chosenACodec.bitrate
+            });
+
+            // 3. Encode full stereo audio track cleanly in 1024-frame blocks
+            statusEl.textContent = 'جاري ترميز الصوت...';
+            const ch0 = mixedBuffer.getChannelData(0);
+            const ch1 = mixedBuffer.numberOfChannels > 1 ? mixedBuffer.getChannelData(1) : ch0;
+            const blockSize = 1024;
+            for (let offset = 0; offset < mixedBuffer.length; offset += blockSize) {
+              if (abortController.signal.aborted || encoderError) break;
+              const frames = Math.min(blockSize, mixedBuffer.length - offset);
+              const planar = new Float32Array(frames * channels);
+              planar.set(ch0.subarray(offset, offset + frames), 0);
+              planar.set(ch1.subarray(offset, offset + frames), frames);
+              const audioData = new AudioData({
+                format: 'f32-planar',
+                sampleRate,
+                numberOfFrames: frames,
+                numberOfChannels: channels,
+                timestamp: Math.round((offset / sampleRate) * 1000000),
+                data: planar
+              });
+              audioEncoder.encode(audioData);
+              audioData.close();
+              if (audioEncoder.encodeQueueSize > 16) {
+                await new Promise(r => setTimeout(r, 2));
+              }
+            }
+            if (abortController.signal.aborted) return null;
+            if (encoderError) throw encoderError;
+            await audioEncoder.flush();
+
+            // 4. Render & encode every video frame deterministically (fast offline export)
+            const totalFrames = Math.ceil(totalDurationSec * fps);
+            const frameDurUs = Math.round(1000000 / fps);
+            for (let f = 0; f < totalFrames; f++) {
+              if (abortController.signal.aborted || encoderError) break;
+              const elapsed = f / fps;
+              const { curSeg, clampedAudio } = drawAtTime(elapsed);
+
+              const vFrame = new VideoFrame(canvas, {
+                timestamp: Math.round(elapsed * 1000000),
+                duration: frameDurUs
+              });
+              videoEncoder.encode(vFrame, { keyFrame: f % (fps * 2) === 0 });
+              vFrame.close();
+
+              if (videoEncoder.encodeQueueSize > 8) {
+                await new Promise(r => setTimeout(r, 6));
+              }
+              if (f % 10 === 0 || f === totalFrames - 1) {
+                const pct = Math.min(99, Math.round(36 + ((f + 1) / totalFrames) * 63));
+                progressFill.style.width = `${pct}%`;
+                const ayahLabel = curSeg.isBasmala ? 'البسملة' : `آية ${toArabicDigits(curSeg.ayah)}`;
+                statusEl.textContent = `جاري إنشاء الفيديو السريع · ${ayahLabel} (${fmtTime(clampedAudio)} / ${fmtTime(totalAudioSec)})`;
+                await new Promise(r => setTimeout(r, 0));
+              }
+            }
+
+            if (abortController.signal.aborted) return null;
+            if (encoderError) throw encoderError;
+            await videoEncoder.flush();
+            videoEncoder.close();
+            audioEncoder.close();
+            activeJob.videoEncoder = null;
+            activeJob.audioEncoder = null;
+
+            muxer.finalize();
+            return {
+              blob: new Blob([target.buffer], { type: 'video/mp4' }),
+              ext: 'mp4',
+              outType: 'video/mp4'
+            };
+          }
+
+          let result = null;
+          try {
+            result = await tryWebCodecsMp4();
+          } catch (wcErr) {
+            if (abortController.signal.aborted) return;
+            result = null;
+          }
+
+          if (abortController.signal.aborted) return;
+
+          // Fallback to non-timesliced MediaRecorder if WebCodecs is unavailable
+          if (!result) {
+            const dest = audioCtx.createMediaStreamDestination();
+            const canvasStream = canvas.captureStream(30);
+            const combinedStream = new MediaStream([
+              ...canvasStream.getVideoTracks(),
+              ...dest.stream.getAudioTracks()
+            ]);
+
+            const { mimeType, ext } = pickRecorderMime();
+            const recOpts = { videoBitsPerSecond: is1080 ? 5000000 : 3500000 };
+            if (mimeType) recOpts.mimeType = mimeType;
+
+            const chunks = [];
+            const recorder = new MediaRecorder(combinedStream, recOpts);
+            activeJob.recorder = recorder;
+
+            const stoppedPromise = new Promise(resolve => {
+              recorder.onstop = () => resolve();
+            });
+            recorder.ondataavailable = e => {
+              if (e.data && e.data.size > 0) chunks.push(e.data);
+            };
+
+            drawAtTime(0);
+
+            // IMPORTANT: start() without timeslice so MP4/WebM writes full duration header
+            recorder.start();
+            const startCtxTime = audioCtx.currentTime + 0.08;
+
+            // Keep AudioContext active on mobile even when monitorAudio is unchecked
+            const keepAliveGain = audioCtx.createGain();
+            keepAliveGain.gain.value = monitorChk.checked ? 1.0 : 0.0001;
+            keepAliveGain.connect(audioCtx.destination);
+
+            segments.forEach(seg => {
+              const src = audioCtx.createBufferSource();
+              src.buffer = seg.buffer;
+              src.connect(dest);
+              src.connect(keepAliveGain);
+              src.start(startCtxTime + seg.start);
+              activeJob.sources.push(src);
+            });
+
+            statusEl.textContent = `جاري تسجيل الفيديو (${fmtTime(totalAudioSec)})... لا تغلق النافذة.`;
+
+            await new Promise(resolve => {
+              const startPerf = performance.now();
+              const timerId = setInterval(() => {
+                if (!activeJob || abortController.signal.aborted) {
+                  clearInterval(timerId);
+                  resolve();
+                  return;
+                }
+                const ctxElapsed = audioCtx.currentTime - startCtxTime;
+                const perfElapsed = (performance.now() - startPerf) / 1000 - 0.08;
+                const elapsed = Math.max(0, ctxElapsed > 0 ? ctxElapsed : perfElapsed);
+                const { curSeg, clampedAudio } = drawAtTime(elapsed);
+
+                const pctTotal = Math.min(100, Math.round(36 + (elapsed / totalDurationSec) * 64));
+                progressFill.style.width = `${pctTotal}%`;
+                const ayahLabel = curSeg.isBasmala ? 'البسملة' : `آية ${toArabicDigits(curSeg.ayah)}`;
+                statusEl.textContent = `جاري التسجيل · ${ayahLabel} (${fmtTime(clampedAudio)} / ${fmtTime(totalAudioSec)})`;
+
+                if (elapsed >= totalDurationSec) {
+                  clearInterval(timerId);
+                  resolve();
+                }
+              }, 33);
+              activeJob.intervalId = timerId;
+            });
+
+            if (abortController.signal.aborted) return;
+
+            if (recorder.state !== 'inactive') recorder.stop();
+            await stoppedPromise;
+
+            const outType = mimeType || 'video/webm';
+            result = {
+              blob: new Blob(chunks, { type: outType }),
+              ext,
+              outType
+            };
+          }
+
+          const { blob, ext, outType } = result;
+          if (lastUrl) URL.revokeObjectURL(lastUrl);
+          lastBlob = blob;
+          lastUrl = URL.createObjectURL(blob);
+          const todayIso = new Date().toISOString().slice(0, 10);
+          lastFileName = `sadqa-lawahez-surah-${sItem.surah}-ayah-${fromAyah}-${toAyah}-${todayIso}.${ext}`;
+
+          videoEl.src = lastUrl;
+          videoEl.style.display = 'block';
+          canvas.style.display = 'none';
+          downloadBtn.style.display = 'inline-block';
+          if (navigator.canShare) {
+            try {
+              const testFile = new File([blob], lastFileName, { type: outType });
+              if (navigator.canShare({ files: [testFile] })) {
+                shareBtn.style.display = 'inline-block';
+              }
+            } catch (e) {}
+          }
+
+          const sizeMb = (blob.size / (1024 * 1024)).toFixed(1);
+          statusEl.textContent = `✅ تم إنشاء الفيديو بنجاح (${fmtTime(totalAudioSec)} · ${sizeMb} MB) — اضغط «تحميل الفيديو» لحفظه على جهازك.`;
+          showToast('تم إنشاء الفيديو بنجاح');
+        } catch (err) {
+          if (!abortController.signal.aborted) {
+            statusEl.textContent = `حدث خطأ أثناء إنشاء الفيديو: ${err && err.message ? err.message : 'تحقق من الاتصال بالإنترنت'}`;
+          }
+        } finally {
+          cleanupActiveJob();
+          setBusyUI(false);
+        }
+      }
+
+      function openStudio(presetKey) {
+        dateInput.value = formatTodayArabic();
+        if (presetKey) {
+          const found = VS_SURAHS.find(s => s.key === presetKey);
+          if (found) {
+            surahSel.value = found.key;
+            populateAyahSelects(found);
+          }
+        }
+        modal.classList.add('open');
+        renderStaticPreview();
+      }
+
+      window.openVideoStudio = openStudio;
+
+      populateSurahSelect();
+      populateAyahSelects(VS_SURAHS[0]);
+      dateInput.value = formatTodayArabic();
+
+      if (openBtn) {
+        openBtn.addEventListener('click', () => openStudio());
+      }
+
+      closeBtn.addEventListener('click', () => {
+        cleanupActiveJob();
+        setBusyUI(false);
+        modal.classList.remove('open');
+      });
+
+      modal.addEventListener('click', e => {
+        if (e.target === modal && !activeJob) {
+          modal.classList.remove('open');
+        }
+      });
+
+      surahSel.addEventListener('change', () => {
+        populateAyahSelects(getCurrentSurah());
+        renderStaticPreview();
+      });
+
+      fromSel.addEventListener('change', () => {
+        const f = parseInt(fromSel.value, 10);
+        const t = parseInt(toSel.value, 10);
+        if (t < f) toSel.value = String(f);
+        const sItem = getCurrentSurah();
+        basmalaChk.checked = sItem.surah !== 1 && sItem.surah !== 9 && f === 1;
+        renderStaticPreview();
+      });
+
+      toSel.addEventListener('change', () => {
+        const f = parseInt(fromSel.value, 10);
+        const t = parseInt(toSel.value, 10);
+        if (t < f) fromSel.value = String(t);
+        renderStaticPreview();
+      });
+
+      dateInput.addEventListener('input', () => renderStaticPreview());
+      qualitySel.addEventListener('change', () => renderStaticPreview());
+
+      generateBtn.addEventListener('click', () => generateVideo());
+
+      cancelBtn.addEventListener('click', () => {
+        cleanupActiveJob();
+        setBusyUI(false);
+        statusEl.textContent = 'تم إلغاء التسجيل.';
+        renderStaticPreview();
+      });
+
+      downloadBtn.addEventListener('click', () => {
+        if (!lastUrl) return;
+        const a = document.createElement('a');
+        a.href = lastUrl;
+        a.download = lastFileName || 'quran-video.mp4';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        showToast('بدأ تحميل الفيديو على جهازك');
+      });
+
+      shareBtn.addEventListener('click', async () => {
+        if (!lastBlob) return;
+        try {
+          const file = new File([lastBlob], lastFileName || 'quran-video.mp4', { type: lastBlob.type });
+          await navigator.share({
+            files: [file],
+            title: 'صدقة جارية — لواحظ محمد خاطر',
+            text: 'صدقة جارية للمرحومة لواحظ محمد خاطر'
+          });
+        } catch (e) {}
+      });
+    }
+
     renderDuas();
     renderQuran();
     initQuranPlayer();
+    initVideoStudio();
     renderAdhkar();
     renderTasbeehChips();
     updateTasbeehUI();

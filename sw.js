@@ -1,7 +1,8 @@
-const CACHE_NAME = 'sadqa-lawahez-v6';
+const CACHE_NAME = 'sadqa-lawahez-v7';
 const ASSETS = [
   './',
   './index.html',
+  './mp4-muxer.min.js',
   './manifest.json',
   './icon.svg',
   './icon-192.png',
