@@ -1398,10 +1398,11 @@
           <select id="vs-to" class="vs-select"></select>
         </div>
         <div class="vs-field">
-          <label for="vs-edition">تلاوة المنشاوي</label>
+          <label for="vs-edition">القارئ والتلاوة</label>
           <select id="vs-edition" class="vs-select">
-            <option value="murattal" selected>المرتل</option>
-            <option value="mujawwad">المجود</option>
+            <option value="murattal" selected>محمد صديق المنشاوي · المرتل</option>
+            <option value="mujawwad">محمد صديق المنشاوي · المجود</option>
+            <option value="abdulbasit">عبدالباسط عبدالصمد · المرتل (إذاعة القرآن الكريم)</option>
           </select>
         </div>
         <div class="vs-field">
@@ -1498,6 +1499,11 @@
         title: 'سورة الكافرون',
         text: 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ۝ قُلْ يَا أَيُّهَا الْكَافِرُونَ ۝ لَا أَعْبُدُ مَا تَعْبُدُونَ ۝ وَلَا أَنتُمْ عَابِدُونَ مَا أَعْبُدُ ۝ وَلَا أَنَا عَابِدٌ مَّا عَبَدتُّمْ ۝ وَلَا أَنتُمْ عَابِدُونَ مَا أَعْبُدُ ۝ لَكُمْ دِينُكُمْ وَلِيَ دِينِ ۝',
         note: 'تُقرأ قبل النوم · براءة من الشرك'
+      },
+      {
+        title: 'آية الصلاة على النبي ﷺ (سورة الأحزاب ٥٦)',
+        text: 'إِنَّ اللَّهَ وَمَلَائِكَتَهُ يُصَلُّونَ عَلَى النَّبِيِّ ۚ يَا أَيُّهَا الَّذِينَ آمَنُوا صَلُّوا عَلَيْهِ وَسَلِّمُوا تَسْلِيمًا ۝',
+        note: 'سورة الأحزاب · الآية 56 · بصوت الشيخ عبدالباسط عبدالصمد (المرتل — إذاعة القرآن الكريم)'
       }
     ];
 
@@ -2347,7 +2353,8 @@
       { key: 'falaq', title: 'سورة الفلق', surah: 113, start: 1, end: 5 },
       { key: 'nas', title: 'سورة الناس', surah: 114, start: 1, end: 6 },
       { key: 'baqarah_end', title: 'أواخر سورة البقرة (الآيتان 285–286)', surah: 2, start: 285, end: 286 },
-      { key: 'kafirun', title: 'سورة الكافرون', surah: 109, start: 1, end: 6 }
+      { key: 'kafirun', title: 'سورة الكافرون', surah: 109, start: 1, end: 6 },
+      { key: 'salat_nabi', title: 'آية الصلاة على النبي ﷺ (الأحزاب ٥٦)', surah: 33, start: 56, end: 56, reciterName: 'عبدالباسط عبدالصمد', forcedEdition: 'ar.abdulbasitmurattal', forcedEditionLabel: 'المرتل · إذاعة القرآن الكريم' }
     ];
 
     const qpState = {
@@ -2418,7 +2425,7 @@
       if (!titleEl || !ayahEl) return;
 
       titleEl.textContent = qpState.item.title;
-      recEl.textContent = `محمد صديق المنشاوي · ${qpState.editionLabel}`;
+      recEl.textContent = `${qpState.item.reciterName || 'محمد صديق المنشاوي'} · ${qpState.item.forcedEditionLabel || qpState.editionLabel}`;
 
       const cur = qpState.ayahs[qpState.index];
       if (cur) {
@@ -2440,11 +2447,12 @@
 
       qpState.item = item;
       qpState.loading = true;
-      statusEl.textContent = 'جاري تحميل التلاوة بصوت المنشاوي...';
+      statusEl.textContent = `جاري تحميل التلاوة بصوت ${item.reciterName || 'المنشاوي'}...`;
       document.getElementById('qp-surah-title').textContent = item.title;
 
       try {
-        const all = await fetchSurahAudioData(item.surah, qpState.edition);
+        const activeEdition = item.forcedEdition || qpState.edition;
+        const all = await fetchSurahAudioData(item.surah, activeEdition);
         const start = item.start || 1;
         const end = item.end || all.length;
         const filtered = all.filter(a => a.numberInSurah >= start && a.numberInSurah <= end);
@@ -2621,7 +2629,7 @@
           <p class="arabic-text">${item.text}</p>
           <p class="source-text">${item.note}</p>
           <div class="card-actions">
-            <button class="mini-btn qp-listen-btn" type="button">▶ استماع بصوت المنشاوي</button>
+            <button class="mini-btn qp-listen-btn" type="button">${(qpItem && qpItem.reciterName) ? '▶ استماع بصوت ' + qpItem.reciterName : '▶ استماع بصوت المنشاوي'}</button>
             <button class="mini-btn vs-card-btn" type="button">🎬 إنشاء فيديو</button>
             <button class="mini-btn copy-short-btn" type="button">نسخ الآيات</button>
           </div>
@@ -2958,7 +2966,8 @@
         { key: 'ikhlas', label: 'سورة الإخلاص (٤ آيات)', name: 'الإخلاص', surah: 112, min: 1, max: 4, defaultFrom: 1, defaultTo: 4 },
         { key: 'falaq', label: 'سورة الفلق (٥ آيات)', name: 'الفلق', surah: 113, min: 1, max: 5, defaultFrom: 1, defaultTo: 5 },
         { key: 'nas', label: 'سورة الناس (٦ آيات)', name: 'الناس', surah: 114, min: 1, max: 6, defaultFrom: 1, defaultTo: 6 },
-        { key: 'kafirun', label: 'سورة الكافرون (٦ آيات)', name: 'الكافرون', surah: 109, min: 1, max: 6, defaultFrom: 1, defaultTo: 6 }
+        { key: 'kafirun', label: 'سورة الكافرون (٦ آيات)', name: 'الكافرون', surah: 109, min: 1, max: 6, defaultFrom: 1, defaultTo: 6 },
+        { key: 'salat_nabi', label: 'آية الصلاة على النبي ﷺ (الأحزاب ٥٦) · عبدالباسط', name: 'الأحزاب', surah: 33, min: 56, max: 56, defaultFrom: 56, defaultTo: 56, defaultEdition: 'abdulbasit' }
       ];
 
       const modal = document.getElementById('video-studio-modal');
@@ -3042,6 +3051,11 @@
         fromSel.value = String(surahItem.defaultFrom);
         toSel.value = String(surahItem.defaultTo);
         basmalaChk.checked = surahItem.surah !== 1 && surahItem.surah !== 9 && surahItem.defaultFrom === 1;
+        if (surahItem.defaultEdition) {
+          editionSel.value = surahItem.defaultEdition;
+        } else if (editionSel.value === 'abdulbasit') {
+          editionSel.value = 'murattal';
+        }
       }
 
       async function fetchSurahAyahTexts(surahNum) {
@@ -3062,15 +3076,20 @@
 
       async function fetchAudioBuffer(audioCtx, surahNum, ayahNum, edition, signal) {
         const code = `${pad3(surahNum)}${pad3(ayahNum)}.mp3`;
-        const urls = edition === 'mujawwad'
+        const urls = edition === 'abdulbasit'
           ? [
-              `https://everyayah.com/data/Minshawy_Mujawwad_192kbps/${code}`,
-              `https://verses.quran.foundation/Minshawi/Mujawwad/mp3/${code}`
+              `https://everyayah.com/data/Abdul_Basit_Murattal_192kbps/${code}`,
+              `https://verses.quran.foundation/AbdulBaset/Murattal/mp3/${code}`
             ]
-          : [
-              `https://everyayah.com/data/Minshawy_Murattal_128kbps/${code}`,
-              `https://verses.quran.foundation/Minshawi/Murattal/mp3/${code}`
-            ];
+          : edition === 'mujawwad'
+            ? [
+                `https://everyayah.com/data/Minshawy_Mujawwad_192kbps/${code}`,
+                `https://verses.quran.foundation/Minshawi/Mujawwad/mp3/${code}`
+              ]
+            : [
+                `https://everyayah.com/data/Minshawy_Murattal_128kbps/${code}`,
+                `https://verses.quran.foundation/Minshawi/Murattal/mp3/${code}`
+              ];
 
         let lastErr = null;
         for (const url of urls) {
@@ -3195,7 +3214,7 @@
         ctx.fillText(opts.surahName, textRightX, badgeCy - 20 * s);
         ctx.fillStyle = '#d4af55';
         ctx.font = `700 ${34 * s}px Tajawal, sans-serif`;
-        ctx.fillText('محمد صديق المنشاوي', textRightX, badgeCy + 28 * s);
+        ctx.fillText(opts.reciterName || 'محمد صديق المنشاوي', textRightX, badgeCy + 28 * s);
 
         // Minimal eye circle on the left (matching Facebook player)
         const eyeR = 34 * s;
@@ -3411,6 +3430,7 @@
           dayAndDate: dateInput.value.trim() || formatTodayArabic(),
           surahNumber: sItem.surah,
           surahName: sItem.name,
+          reciterName: editionSel.value === 'abdulbasit' ? 'عبدالباسط عبدالصمد' : 'محمد صديق المنشاوي',
           verseText: sampleText,
           ayahNumber,
           isBasmala,
@@ -3550,7 +3570,7 @@
           for (let i = 0; i < queue.length; i++) {
             if (abortController.signal.aborted) return;
             const item = queue[i];
-            statusEl.textContent = `جاري تحميل تلاوة المنشاوي (${i + 1} من ${queue.length})...`;
+            statusEl.textContent = `جاري تحميل التلاوة بصوت ${edition === 'abdulbasit' ? 'عبدالباسط عبدالصمد' : 'المنشاوي'} (${i + 1} من ${queue.length})...`;
             progressFill.style.width = `${Math.round(8 + ((i + 1) / queue.length) * 28)}%`;
             const buffer = await fetchAudioBuffer(audioCtx, item.surah, item.ayah, edition, abortController.signal);
             const start = cursorSec;
@@ -3601,6 +3621,7 @@
               dayAndDate,
               surahNumber: sItem.surah,
               surahName: sItem.name,
+              reciterName: edition === 'abdulbasit' ? 'عبدالباسط عبدالصمد' : 'محمد صديق المنشاوي',
               verseText: curSeg.text,
               ayahNumber: curSeg.isBasmala ? null : curSeg.ayah,
               isBasmala: curSeg.isBasmala,
@@ -3980,6 +4001,7 @@
 
       dateInput.addEventListener('input', () => renderStaticPreview());
       qualitySel.addEventListener('change', () => renderStaticPreview());
+      editionSel.addEventListener('change', () => renderStaticPreview());
 
       generateBtn.addEventListener('click', () => generateVideo());
 
